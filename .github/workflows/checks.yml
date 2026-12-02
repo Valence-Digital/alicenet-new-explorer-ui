@@ -6,7 +6,7 @@ on:
     types: [ opened, synchronize, reopened, labeled, unlabeled ]
     # NOTE: intentionally NO paths-ignore here. The workflow must trigger on
     # every PR so the required "Checks passed" gate job always reports a status
-    # (SOC compliance). Path-based skipping is handled inside the `changes` job
+    # (SOC compliance). Path-based skipping is handled inside the `affected` job
     # below, which only skips the *heavy* jobs — the gate still runs and passes.
 
 # concurrency:
@@ -18,8 +18,8 @@ permissions:
   pull-requests: write
 
 jobs:
-  changes:
-    name: Detect relevant changes
+  affected:
+    name: Determine affected projects
     runs-on: ubuntu-latest
     outputs:
       relevant: ${{ steps.check.outputs.relevant }}
@@ -61,11 +61,11 @@ jobs:
           echo "relevant=$relevant"
           echo "relevant=$relevant" >> "$GITHUB_OUTPUT"
 
-  code_quality:
+  code-quality:
     name: Code quality
     runs-on: ubuntu-latest
-    needs: [ changes ]
-    if: ${{ needs.changes.outputs.relevant == 'true' && !contains(github.event.pull_request.labels.*.name, 'skip checks') && !(github.event.action == 'unlabeled' && github.event.label.name != 'skip checks') }}
+    needs: [ affected ]
+    if: ${{ needs.affected.outputs.relevant == 'true' && !contains(github.event.pull_request.labels.*.name, 'skip checks') && !(github.event.action == 'unlabeled' && github.event.label.name != 'skip checks') }}
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -98,10 +98,10 @@ jobs:
       - name: Compile TypeScript
         run: yarn lint:tsc
 
-  toolkit_build_check:
+  toolkit-build-check:
     name: Toolkit build check
-    needs: [ code_quality ]
-    if: ${{ needs.code_quality.result == 'success' }}
+    needs: [ code-quality ]
+    if: ${{ needs['code-quality'].result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -162,11 +162,11 @@ jobs:
             exit 1
           fi
 
-  envs_validation:
+  envs-validation:
     name: ENV variables validation
     runs-on: ubuntu-latest
-    needs: [ code_quality ]
-    if: ${{ needs.code_quality.result == 'success' }}
+    needs: [ code-quality ]
+    if: ${{ needs['code-quality'].result == 'success' }}
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -204,10 +204,10 @@ jobs:
           echo "exitcode=$exitcode" >> $GITHUB_OUTPUT
           exit "$exitcode"
 
-  vitest_tests:
+  vitest-tests:
     name: Unit tests
-    needs: [ code_quality, envs_validation ]
-    if: ${{ needs.code_quality.result == 'success' && needs.envs_validation.result == 'success' }}
+    needs: [ code-quality, envs-validation ]
+    if: ${{ needs['code-quality'].result == 'success' && needs['envs-validation'].result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -245,10 +245,10 @@ jobs:
   # so a required status is always reported (SOC compliance). It fails if any
   # upstream job failed or was cancelled; skipped upstream jobs (irrelevant
   # paths / skip-checks label) are treated as passing.
-  checks_gate:
+  checks-passed:
     name: Checks passed
     if: ${{ always() }}
-    needs: [ changes, code_quality, toolkit_build_check, envs_validation, vitest_tests ]
+    needs: [ affected, code-quality, toolkit-build-check, envs-validation, vitest-tests ]
     runs-on: ubuntu-latest
     steps:
       - name: Verify no upstream job failed

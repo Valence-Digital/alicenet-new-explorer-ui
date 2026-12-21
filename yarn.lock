@@ -15446,7 +15446,7 @@ postcss-value-parser@^4.1.0, postcss-value-parser@^4.2.0:
   resolved "https://registry.yarnpkg.com/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz#723c09920836ba6d3e5af019f92bc0971c02e514"
   integrity sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==
 
-postcss@8.4.31, postcss@>=8.5.19, postcss@^8.4.33, postcss@^8.4.38, postcss@^8.5.6:
+postcss@8.4.31, postcss@>=8.5.19, postcss@^8.4.33, postcss@^8.4.38, postcss@^8.5.32, postcss@^8.5.6:
   version "8.5.26"
   resolved "https://registry.yarnpkg.com/postcss/-/postcss-8.5.26.tgz#6e75135780c7e10df3433bf2266c552d35c8c620"
   integrity sha512-u82N74LFzG8ca+dD8puPnplTXoGH4fTPpVGuIbt36G3qvNlkvfD0lEAZSxaly3KX8TS/L1A1gsCEmvKmBcVbkQ==
@@ -16380,11 +16380,11 @@ rrdom@^2.0.0-alpha.18:
     rrweb-snapshot "^2.0.0-alpha.20"
 
 rrweb-snapshot@^2.0.0-alpha.18, rrweb-snapshot@^2.0.0-alpha.20:
-  version "2.0.0-alpha.20"
-  resolved "https://registry.yarnpkg.com/rrweb-snapshot/-/rrweb-snapshot-2.0.0-alpha.20.tgz#8cd16bc888b80e414720e93a6f70ad96bcb27607"
-  integrity sha512-YTNf9YVeaGRo/jxY3FKBge2c/Ojd/KTHmuWloUSB+oyPXuY73ZeeG873qMMmhIpqEn7hn7aBF1eWEQmP7wjf8A==
+  version "2.4.1"
+  resolved "https://registry.yarnpkg.com/rrweb-snapshot/-/rrweb-snapshot-2.4.1.tgz#3c787ed4665bacc1fcea9383a7c8b0f7b9225cc8"
+  integrity sha512-n52nosGIFg/MTlo/6OddXG0roHoy+Hly4xPN90nG+I4RnMT3Um673YmuKyOru/RokZuNYGO/URz5SSKCetEqbA==
   dependencies:
-    postcss "^8.4.38"
+    postcss "^8.5.32"
 
 rrweb@2.0.0-alpha.18:
   version "2.0.0-alpha.18"

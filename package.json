@@ -187,7 +187,7 @@
     "vite-tsconfig-paths": "5.1.4",
     "vitest": "4.1.12",
     "vitest-fetch-mock": "0.4.5",
-    "ws": "^8.20.1"
+    "ws": "^8.23.0"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": "eslint --cache --fix"
@@ -218,7 +218,7 @@
     "picomatch": ">=4.0.2",
     "vite": "7.3.8",
     "@babel/plugin-transform-modules-systemjs": "^7.29.7",
-    "ws": "^8.20.1",
+    "ws": "^8.23.0",
     "@libp2p/kad-dht": "^16.2.6",
     "uuid": "^11.1.1",
     "hono": ">=4.13.16",
